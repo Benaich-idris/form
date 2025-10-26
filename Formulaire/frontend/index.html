@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire d'Accès au Club FARHA - EMSI</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333333;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            border-bottom: 5px solid #D4AF37;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border: 2px solid #D4AF37;
+        }
+        h1, h2, h3 {
+            color: #000000;
+        }
+        .description {
+            margin-bottom: 30px;
+            text-align: justify;
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #D4AF37;
+        }
+        .form-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        .form-section h4 {
+            color: #000000;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            border-bottom: 2px solid #D4AF37;
+            padding-bottom: 5px;
+        }
+        label {
+            margin-bottom: 8px;
+            font-weight: bold;
+            display: block;
+            color: #333333;
+        }
+        input, select, textarea {
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            font-size: 16px;
+            background-color: #ffffff;
+            transition: border-color 0.3s;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #D4AF37;
+            outline: none;
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .scale-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .scale-options label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+            transition: all 0.3s;
+        }
+        .scale-options label:hover {
+            background-color: #D4AF37;
+            color: #000000;
+        }
+        button {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: #ffffff;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            width: 100%;
+        }
+        button:hover {
+            background: linear-gradient(135deg, #333333 0%, #000000 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .row {
+            display: flex;
+            gap: 20px;
+        }
+        .row > div {
+            flex: 1;
+        }
+        .message {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            display: none;
+        }
+        .message.success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .message.error {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        @media (max-width: 600px) {
+            .row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Formulaire de Recrutement des Membres Farha EMSI Casablanca</h2>
+        <div class="description">
+            <h3>Pourquoi le Club FARHA ?</h3>
+            <p>Le Club FARHA est bien plus qu'un simple club étudiant – c'est un espace de joie, de partage et de célébration ! Sa mission est de créer des événements joyeux et rassembleurs qui diffusent la bonne humeur et l'énergie positive sur tout le campus.</p>
+            <p>Rejoindre FARHA, c'est intégrer une véritable famille bienveillante et chaleureuse, où chaque étudiant trouve sa place ! 🎉</p>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <form id="farhaForm">
+            <div class="form-section">
+                <h4>Informations Personnelles 👤</h4>
+                <div class="row">
+                    <div>
+                        <label for="prenom">Prénom :</label>
+                        <input type="text" id="prenom" name="prenom" required>
+                    </div>
+                    <div>
+                        <label for="nom">Nom :</label>
+                        <input type="text" id="nom" name="nom" required>
+                    </div>
+                </div>
+                <label for="email">Email :</label>
+                <input type="email" id="email" name="email" required>
+                <label for="telephone">Numéro de Téléphone :</label>
+                <input type="tel" id="telephone" name="telephone" required>
+            </div>
+
+            <div class="form-section">
+                <h4>Détails Académiques 🎓</h4>
+                <div class="row">
+                    <div>
+                        <label for="campus">Campus :</label>
+                        <select id="campus" name="campus" required>
+                            <option value="">Sélectionnez un campus</option>
+                            <option value="Maarif">Maarif</option>
+                            <option value="Moulay Youssef">Moulay Youssef</option>
+                            <option value="Les Oranges">Les Oranges</option>
+                            <option value="Centre">Centre</option>
+                            <option value="CFC">CFC</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="niveau">Niveau d'étude :</label>
+                        <select id="niveau" name="niveau" required>
+                            <option value="">Sélectionnez un niveau</option>
+                            <option value="1ère année">1ère année</option>
+                            <option value="2ème année">2ème année</option>
+                            <option value="3ème année">3ème année</option>
+                            <option value="4ème année">4ème année</option>
+                            <option value="5ème année">5ème année</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h4>Questions Créatives 💡</h4>
+                <label>Serais-tu partant(e) pour des sorties ou week-ends de groupe ?</label>
+                <select name="sorties" required>
+                    <option value="">Choisissez une réponse</option>
+                    <option value="Oui">Oui, absolument !</option>
+                    <option value="Peut-être">Peut-être, selon le programme</option>
+                    <option value="Non">Non, pas vraiment</option>
+                </select>
+
+                <label>Sur une échelle de 1 à 5, à quel point es-tu sociable ? (1 = Timide, 5 = Extraverti)</label>
+                <div class="scale-options">
+                    <label><input type="radio" name="sociable" value="1" required> 1</label>
+                    <label><input type="radio" name="sociable" value="2"> 2</label>
+                    <label><input type="radio" name="sociable" value="3"> 3</label>
+                    <label><input type="radio" name="sociable" value="4"> 4</label>
+                    <label><input type="radio" name="sociable" value="5"> 5</label>
+                </div>
+
+                <label for="raison">Quelle est ta raison pour nous rejoindre FARHA ?</label>
+                <textarea id="raison" name="raison" placeholder="Partage ta motivation et ce qui t'attire dans notre club..."></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn">Soumettre ma Candidature 🚀</button>
+        </form>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000'; // Modifiez selon votre serveur
+
+        document.getElementById('farhaForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const messageDiv = document.getElementById('message');
+            
+            // Désactiver le bouton pendant l'envoi
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Envoi en cours...';
+            
+            // Récupérer les données du formulaire
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            try {
+                const response = await fetch(`${API_URL}/submit`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    // Succès
+                    messageDiv.className = 'message success';
+                    messageDiv.textContent = result.message;
+                    messageDiv.style.display = 'block';
+                    e.target.reset();
+                    
+                    // Faire défiler vers le haut
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    // Erreur
+                    messageDiv.className = 'message error';
+                    messageDiv.textContent = result.error || 'Une erreur est survenue';
+                    messageDiv.style.display = 'block';
+                }
+            } catch (error) {
+                messageDiv.className = 'message error';
+                messageDiv.textContent = 'Erreur de connexion au serveur. Vérifiez que le backend est démarré.';
+                messageDiv.style.display = 'block';
+            } finally {
+                // Réactiver le bouton
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Soumettre ma Candidature 🚀';
+            }
+        });
+    </script>
+</body>
+</html>

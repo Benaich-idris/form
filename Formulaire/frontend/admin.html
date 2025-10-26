@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Club FARHA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid #D4AF37;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #D4AF37;
+        }
+        .stat-card h3 {
+            font-size: 2.5em;
+            color: #D4AF37;
+            margin-bottom: 10px;
+        }
+        .stat-card p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .controls input, .controls select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            flex: 1;
+            min-width: 200px;
+        }
+        .controls button {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .controls button:hover {
+            background: linear-gradient(135deg, #333333 0%, #000000 100%);
+            transform: translateY(-2px);
+        }
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        .badge-oui {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .badge-non {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .badge-peut-etre {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .sociable-bar {
+            display: inline-block;
+            width: 100px;
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .sociable-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #D4AF37, #FFD700);
+            transition: width 0.3s;
+        }
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2em;
+            color: #666;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #f5c6cb;
+        }
+        .view-btn {
+            padding: 8px 15px;
+            background: #D4AF37;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .view-btn:hover {
+            background: #b8941f;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        .modal-content {
+            background: white;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 12px;
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #666;
+        }
+        .modal-close:hover {
+            color: #000;
+        }
+        .detail-row {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .detail-label {
+            font-weight: bold;
+            width: 150px;
+            color: #666;
+        }
+        .detail-value {
+            flex: 1;
+            color: #333;
+        }
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .controls {
+                flex-direction: column;
+            }
+            table {
+                font-size: 14px;
+            }
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎉 Dashboard Admin - Club FARHA</h1>
+        <p>Gestion des Candidatures</p>
+    </div>
+
+    <div class="container">
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <h3 id="totalMembres">0</h3>
+                <p>Total Candidatures</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="campusTop">-</h3>
+                <p>Campus le plus populaire</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="niveauTop">-</h3>
+                <p>Niveau le plus représenté</p>
+            </div>
+        </div>
+
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="🔍 Rechercher par nom, email...">
+            <select id="campusFilter">
+                <option value="">Tous les campus</option>
+                <option value="Maarif">Maarif</option>
+                <option value="Moulay Youssef">Moulay Youssef</option>
+                <option value="Les Oranges">Les Oranges</option>
+                <option value="Centre">Centre</option>
+                <option value="CFC">CFC</option>
+            </select>
+            <select id="niveauFilter">
+                <option value="">Tous les niveaux</option>
+                <option value="1ère année">1ère année</option>
+                <option value="2ème année">2ème année</option>
+                <option value="3ème année">3ème année</option>
+                <option value="4ème année">4ème année</option>
+                <option value="5ème année">5ème année</option>
+            </select>
+            <button onclick="exportCSV()">📥 Exporter CSV</button>
+            <button onclick="refreshData()">🔄 Actualiser</button>
+        </div>
+
+        <div id="loadingDiv" class="loading">Chargement des données...</div>
+        <div id="errorDiv" class="error" style="display: none;"></div>
+
+        <div class="table-container" style="display: none;" id="tableContainer">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom Complet</th>
+                        <th>Email</th>
+                        <th>Téléphone</th>
+                        <th>Campus</th>
+                        <th>Niveau</th>
+                        <th>Sorties</th>
+                        <th>Sociabilité</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="membresTable">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2>Détails de la Candidature</h2>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000';
+        let allMembres = [];
+
+        async function loadData() {
+            try {
+                document.getElementById('loadingDiv').style.display = 'block';
+                document.getElementById('errorDiv').style.display = 'none';
+
+                const [membresRes, statsRes] = await Promise.all([
+                    fetch(`${API_URL}/membres`),
+                    fetch(`${API_URL}/stats`)
+                ]);
+
+                if (!membresRes.ok || !statsRes.ok) {
+                    throw new Error('Erreur de connexion à l\'API');
+                }
+
+                const membresData = await membresRes.json();
+                const statsData = await statsRes.json();
+
+                allMembres = membresData.membres;
+                displayStats(statsData);
+                displayMembres(allMembres);
+
+                document.getElementById('loadingDiv').style.display = 'none';
+                document.getElementById('tableContainer').style.display = 'block';
+            } catch (error) {
+                document.getElementById('loadingDiv').style.display = 'none';
+                document.getElementById('errorDiv').style.display = 'block';
+                document.getElementById('errorDiv').textContent = 
+                    '❌ Erreur: ' + error.message + '. Vérifiez que le serveur backend est démarré.';
+            }
+        }
+
+        function displayStats(stats) {
+            document.getElementById('totalMembres').textContent = stats.total_membres;
+            
+            if (stats.par_campus.length > 0) {
+                const topCampus = stats.par_campus.reduce((a, b) => a.count > b.count ? a : b);
+                document.getElementById('campusTop').textContent = topCampus.campus;
+            }
+            
+            if (stats.par_niveau.length > 0) {
+                const topNiveau = stats.par_niveau.reduce((a, b) => a.count > b.count ? a : b);
+                document.getElementById('niveauTop').textContent = topNiveau.niveau;
+            }
+        }
+
+        function displayMembres(membres) {
+            const tbody = document.getElementById('membresTable');
+            tbody.innerHTML = '';
+
+            if (membres.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 30px;">Aucune candidature trouvée</td></tr>';
+                return;
+            }
+
+            membres.forEach(membre => {
+                const tr = document.createElement('tr');
+                
+                const sortiesBadge = getSortiesBadge(membre.sorties);
+                const sociableBar = getSociableBar(membre.sociable);
+                const date = new Date(membre.date_inscription).toLocaleDateString('fr-FR');
+
+                tr.innerHTML = `
+                    <td>${membre.id}</td>
+                    <td><strong>${membre.prenom} ${membre.nom}</strong></td>
+                    <td>${membre.email}</td>
+                    <td>${membre.telephone}</td>
+                    <td>${membre.campus}</td>
+                    <td>${membre.niveau}</td>
+                    <td>${sortiesBadge}</td>
+                    <td>${sociableBar}</td>
+                    <td>${date}</td>
+                    <td><button class="view-btn" onclick="viewDetails(${membre.id})">👁️ Voir</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function getSortiesBadge(sorties) {
+            const badgeClass = sorties === 'Oui' ? 'badge-oui' : 
+                              sorties === 'Non' ? 'badge-non' : 'badge-peut-etre';
+            return `<span class="badge ${badgeClass}">${sorties}</span>`;
+        }
+
+        function getSociableBar(level) {
+            const percentage = (level / 5) * 100;
+            return `
+                <div class="sociable-bar">
+                    <div class="sociable-fill" style="width: ${percentage}%"></div>
+                </div>
+                <span style="margin-left: 5px;">${level}/5</span>
+            `;
+        }
+
+        async function viewDetails(id) {
+            try {
+                const response = await fetch(`${API_URL}/membre/${id}`);
+                const membre = await response.json();
+
+                const modalContent = document.getElementById('modalContent');
+                modalContent.innerHTML = `
+                    <div class="detail-row">
+                        <div class="detail-label">ID:</div>
+                        <div class="detail-value">${membre.id}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Nom Complet:</div>
+                        <div class="detail-value">${membre.prenom} ${membre.nom}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Email:</div>
+                        <div class="detail-value">${membre.email}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Téléphone:</div>
+                        <div class="detail-value">${membre.telephone}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Campus:</div>
+                        <div class="detail-value">${membre.campus}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Niveau:</div>
+                        <div class="detail-value">${membre.niveau}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Sorties de groupe:</div>
+                        <div class="detail-value">${membre.sorties}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Sociabilité:</div>
+                        <div class="detail-value">${membre.sociable}/5</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Motivation:</div>
+                        <div class="detail-value">${membre.raison || 'Non renseignée'}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Date d'inscription:</div>
+                        <div class="detail-value">${new Date(membre.date_inscription).toLocaleString('fr-FR')}</div>
+                    </div>
+                `;
+
+                document.getElementById('detailModal').style.display = 'block';
+            } catch (error) {
+                alert('Erreur lors du chargement des détails');
+            }
+        }
+              
+        function closeModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+
+        function filterMembres() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const campusFilter = document.getElementById('campusFilter').value;
+            const niveauFilter = document.getElementById('niveauFilter').value;
+
+            const filtered = allMembres.filter(membre => {
+                const matchSearch = !searchTerm || 
+                    membre.nom.toLowerCase().includes(searchTerm) ||
+                    membre.prenom.toLowerCase().includes(searchTerm) ||
+                    membre.email.toLowerCase().includes(searchTerm);
+                
+                const matchCampus = !campusFilter || membre.campus === campusFilter;
+                const matchNiveau = !niveauFilter || membre.niveau === niveauFilter;
+
+                return matchSearch && matchCampus && matchNiveau;
+            });
+
+            displayMembres(filtered);
+        }
+
+        async function exportCSV() {
+            try {
+                window.open(`${API_URL}/export`, '_blank');
+            } catch (error) {
+                alert('Erreur lors de l\'export');
+            }
+        }
+
+        function refreshData() {
+            loadData();
+        }
+
+        document.getElementById('searchInput').addEventListener('input', filterMembres);
+        document.getElementById('campusFilter').addEventListener('change', filterMembres);
+        document.getElementById('niveauFilter').addEventListener('change', filterMembres);
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('detailModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        loadData();
+    </script>
+</body>
+</html>
